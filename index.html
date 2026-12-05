@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta local de registros mediante filtros por columna.">
+  <title>Consulta de registros</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">⌕</div>
+      <div class="brand-copy">
+        <p class="eyebrow">CONSULTA DE DATOS</p>
+        <h1>Buscador de registros</h1>
+        <p class="subtitle">Busca y filtra información del padrón.</p>
+      </div>
+    </div>
+    <label class="header-file-button" for="fileInput">＋ Seleccionar archivo</label>
+    <input id="fileInput" class="visually-hidden" type="file" accept=".md,.markdown,.csv,.json,text/csv,text/markdown,application/json">
+  </header>
+
+  <main class="container">
+    <div class="file-status-line" aria-live="polite">
+      <span id="fileName">Ningún archivo seleccionado</span>
+      <span id="status" class="status">Carga un archivo para comenzar.</span>
+    </div>
+
+    <section class="stats" aria-label="Resumen">
+      <article class="stat-card"><span>Registros cargados</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Resultados encontrados</span><strong id="resultCount">0</strong></article>
+      <article class="stat-card"><span>Mesas distintas</span><strong id="tableCount">0</strong></article>
+    </section>
+
+    <section class="panel filters-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Filtros por columna</h2>
+          <p class="muted">Puedes combinar varios filtros al mismo tiempo.</p>
+        </div>
+        <button id="clearFilters" class="button button-light" type="button">Limpiar filtros</button>
+      </div>
+      <div class="global-filter">
+        <label>Buscar en todas las columnas
+          <input id="globalSearch" type="search" placeholder="Ej.: ag me, 7820 o 2467…">
+          <small class="field-hint">Acepta coincidencias parciales: “ag me” encuentra AGUIRRE BENDEZU DORKAS SALOME.</small>
+        </label>
+        <button id="toggleFilters" class="button button-light toggle-filters" type="button"
+                aria-expanded="false" aria-controls="advancedFilters">
+          Mostrar más opciones de filtro <span aria-hidden="true">＋</span>
+        </button>
+      </div>
+      <div id="advancedFilters" class="filters-grid" hidden>
+        <label>N.º
+          <input id="filterN" type="search" placeholder="Filtrar número">
+        </label>
+        <label>Apellidos y nombres
+          <input id="filterName" type="search" placeholder="Ej.: ag me → AGUIRRE… SALOME">
+        </label>
+        <label>Discapacidad
+          <select id="filterDisability">
+            <option value="">Todas</option>
+            <option value="with">Con dato de discapacidad</option>
+            <option value="without">Sin dato de discapacidad</option>
+          </select>
+        </label>
+        <label>DNI
+          <input id="filterDni" type="search" inputmode="numeric" placeholder="Escribe el DNI">
+        </label>
+        <label>Mesa de sufragio
+          <input id="filterTable" type="search" inputmode="numeric" placeholder="Filtrar mesa">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="section-heading results-heading">
+        <div>
+          <h2>Resultados</h2>
+          <p class="muted" id="rangeLabel">No hay datos para mostrar.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Apellidos y nombres</th>
+              <th>Discapacidad</th>
+              <th>DNI</th>
+              <th>Mesa de sufragio</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="5" class="empty">Carga un archivo para visualizar los registros.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <label class="page-size">Filas por página
+          <select id="pageSize">
+            <option value="1">1</option><option value="10">10</option><option selected value="25">25</option><option value="50">50</option><option value="100">100</option>
+          </select>
+        </label>
+        <div class="page-controls">
+          <button id="prevPage" class="button button-light" type="button" disabled>Anterior</button>
+          <span id="pageLabel">Página 0 de 0</span>
+          <button id="nextPage" class="button button-light" type="button" disabled>Siguiente</button>
+        </div>
+      </div>
+    </section>
+    <footer>La información se procesa en este navegador. No se envía a ningún servidor.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
