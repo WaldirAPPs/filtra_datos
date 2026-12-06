@@ -199,6 +199,9 @@
     const body = $("resultsBody");
     body.replaceChildren();
 
+    // Poner en negrita toda la fila cuando existe un único resultado.
+    body.classList.toggle("single-result", state.filtered.length === 1);
+
     if (!visible.length) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
