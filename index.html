@@ -17,14 +17,12 @@
         <p class="subtitle">Busca y filtra información del padrón.</p>
       </div>
     </div>
-    <label class="header-file-button" for="fileInput">＋ Seleccionar archivo</label>
-    <input id="fileInput" class="visually-hidden" type="file" accept=".md,.markdown,.csv,.json,text/csv,text/markdown,application/json">
   </header>
 
   <main class="container">
     <div class="file-status-line" aria-live="polite">
-      <span id="fileName">Ningún archivo seleccionado</span>
-      <span id="status" class="status">Carga un archivo para comenzar.</span>
+      <span id="fileName">Archivo: ./datos.csv</span>
+      <span id="status" class="status">Cargando datos.csv…</span>
     </div>
 
     <section class="stats" aria-label="Resumen">
@@ -43,7 +41,7 @@
       </div>
       <div class="global-filter">
         <label>Buscar en todas las columnas
-          <input id="globalSearch" type="search" placeholder="Ej.: ag me, 7820 o 2467…">
+          <input id="globalSearch" type="search" placeholder="Nombre, apellido, DNI…">
           <small class="field-hint">Acepta coincidencias parciales: “ag me” encuentra AGUIRRE BENDEZU DORKAS SALOME.</small>
         </label>
         <button id="toggleFilters" class="button button-light toggle-filters" type="button"
@@ -52,11 +50,11 @@
         </button>
       </div>
       <div id="advancedFilters" class="filters-grid" hidden>
-        <label>N.º
-          <input id="filterN" type="search" placeholder="Filtrar número">
+        <label style="display: none;">N.º
+          <input id="filterN"  type="search" placeholder="Filtrar número">
         </label>
         <label>Apellidos y nombres
-          <input id="filterName" type="search" placeholder="Ej.: ag me → AGUIRRE… SALOME">
+          <input id="filterName" type="search" placeholder="Buscar por nombres o apellidos">
         </label>
         <label>Discapacidad
           <select id="filterDisability">
@@ -68,8 +66,11 @@
         <label>DNI
           <input id="filterDni" type="search" inputmode="numeric" placeholder="Escribe el DNI">
         </label>
-        <label>Mesa de sufragio
-          <input id="filterTable" type="search" inputmode="numeric" placeholder="Filtrar mesa">
+        <label style="display: none;">Mesa de sufragio
+          <input id="filterTable"  type="search" inputmode="numeric" placeholder="Filtrar mesa">
+        </label>
+        <label style="display: none;">Pabellón
+          <input id="filterPavilion" type="search" placeholder="Filtrar pabellón">
         </label>
       </div>
     </section>
@@ -90,10 +91,12 @@
               <th>Discapacidad</th>
               <th>DNI</th>
               <th>Mesa de sufragio</th>
+              <th>Pabellón</th>
+              <th>Aula</th>
             </tr>
           </thead>
           <tbody id="resultsBody">
-            <tr><td colspan="5" class="empty">Carga un archivo para visualizar los registros.</td></tr>
+            <tr><td colspan="7" class="empty">Cargando ./datos.csv…</td></tr>
           </tbody>
         </table>
       </div>

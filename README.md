@@ -48,3 +48,17 @@ La interfaz se adapta a pantallas pequeñas: controles táctiles amplios, búsqu
 
 ### Vista compacta para teléfonos
 En pantallas de hasta 600 px, la interfaz reduce encabezados y espacios, oculta textos auxiliares y muestra un registro por página para facilitar la consulta sin desplazamiento vertical prolongado. En pantallas mayores se mantienen 25 registros por página.
+
+
+## Carga automática de datos
+
+La aplicación carga automáticamente el archivo `datos.csv` ubicado en la misma carpeta que `index.html`. Ya no es necesario seleccionar un archivo manualmente.
+
+La estructura del CSV debe incluir estas columnas: `N`, `APELLIDOS Y NOMBRES`, `DISCAPACIDAD`, `DNI` y `Mesa de sufragio`. Puedes usar comas o punto y coma como separador.
+
+**Importante sobre privacidad:** si publicas `datos.csv` en un sitio de GitHub Pages, cualquier persona que pueda acceder al sitio también podrá descargar ese CSV directamente. Como puede contener DNI y datos de discapacidad, no lo publiques en un repositorio/sitio público. El hecho de que la búsqueda se ejecute en el navegador no hace privado un archivo publicado en la web.
+
+
+## Columna Pabellón
+
+La aplicación también muestra y permite filtrar por la columna `Pabellon` (o `Pabellón`) del CSV. Se espera como última columna de `datos.csv`. Si no está presente, la columna se mostrará vacía.

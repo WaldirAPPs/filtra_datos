@@ -37,11 +37,13 @@ input:focus, select:focus { border-color: #7294ed; box-shadow: 0 0 0 3px #2457d6
 .button-primary { background: var(--blue); color: white; }
 .button:disabled { opacity: .45; cursor: not-allowed; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
 th { background: #f5f7fb; color: #47536a; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .045em; }
 th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: #f8faff; }
+/* Columnas de ubicación: Pabellón y Aula */
+td:nth-child(6), td:nth-child(7) { overflow-wrap: anywhere; }
 td:nth-child(1), td:nth-child(4), td:nth-child(5) { font-variant-numeric: tabular-nums; }
 .empty { padding: 35px; text-align: center; color: var(--muted); }
 .pagination { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-top: 16px; }
@@ -246,6 +248,8 @@ footer { padding: 8px 2px; color: var(--muted); text-align: center; font-size: 1
     line-height: 1.15;
   }
   tbody td::before { font-size: 8px; }
+  /* Aula se presenta como una fila más dentro de cada tarjeta móvil. */
+  tbody td:nth-child(7) { overflow-wrap: anywhere; }
   tbody td.empty { padding: 13px 7px; font-size: 10px; }
 
   .pagination {
